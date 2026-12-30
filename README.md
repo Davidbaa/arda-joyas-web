@@ -6,7 +6,7 @@
 
 Página web de Arda Joyas, una joyería de oro y plata de Guadalajara, México. El proyecto se construye desde cero y se documenta desde la primera decisión.
 
-**Estado:** planeación terminada, construcción por iniciar.
+**Estado:** en construcción.
 
 ## El problema
 
@@ -36,12 +36,33 @@ Un catálogo que funciona completo en celular y en computadora. Es un canal de v
 
 El porqué de cada elección está en [docs/decisiones.md](docs/decisiones.md).
 
+## Cómo verlo en tu computadora
+
+Requiere Node.js 22.23.4 o posterior.
+
+```bash
+npm install
+npm run dev
+```
+
+La página se abre en `http://localhost:4321`.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `src/pages` | Páginas del sitio |
+| `src/layouts` | Estructura que comparten todas las páginas |
+| `src/components` | Piezas reutilizables, como el encabezado y el pie |
+| `src/styles` | Colores, letras y estilos generales |
+| `docs` | Decisiones del proyecto |
+
 ## Avance
 
 - [x] Objetivo, cliente y catálogo definidos
 - [x] Logo, colores y letras
 - [x] Tecnología elegida
-- [ ] Estructura del proyecto en Astro
+- [x] Estructura del proyecto en Astro
 - [ ] Portada
 - [ ] Catálogo y página de pieza
 - [ ] Cálculo de precios

@@ -1,0 +1,24 @@
+---
+const anio = new Date().getFullYear();
+---
+
+<footer>
+  <div class="contenedor">
+    <p>© {anio} Arda Joyas. Guadalajara, México.</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: 1.5rem;
+    background: var(--color-seccion);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  @media (min-width: 48rem) {
+    footer {
+      text-align: left;
+    }
+  }
+</style>

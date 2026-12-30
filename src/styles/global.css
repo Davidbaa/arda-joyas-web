@@ -1,0 +1,70 @@
+/* Colores y letras de la marca. Si algo cambia, se cambia solo aquí. */
+:root {
+  --color-fondo: #fbf8f4;
+  --color-seccion: #f0e8dd;
+  --color-boton: #6f6064;
+  --color-texto: #4f4448;
+  --color-detalle: #a3835a;
+  --color-precio: #83643b;
+
+  --letra-titulos: 'Marcellus', Georgia, serif;
+  --letra-textos: 'Nunito Sans Variable', system-ui, sans-serif;
+
+  --ancho-maximo: 75rem;
+  --margen-lateral: clamp(1rem, 4vw, 3rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--letra-textos);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+  font-family: var(--letra-titulos);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-precio);
+  outline-offset: 4px;
+}
+
+/* Centra el contenido y deja aire a los lados en cualquier pantalla. */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin-inline: auto;
+  padding-inline: var(--margen-lateral);
+}
