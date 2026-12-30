@@ -1,0 +1,80 @@
+---
+import Boton from '../Boton.astro';
+import EspacioFoto from '../EspacioFoto.astro';
+
+// Datos de relleno. En el paso del catálogo se cambian por las piezas reales.
+const piezas = Array.from({ length: 8 }, (_, i) => ({
+  nombre: `Pieza ${i + 1}`,
+  detalle: 'Oro 14k, 00 g',
+  precio: '$00,000',
+}));
+---
+
+<section aria-labelledby="titulo-destacadas">
+  <div class="contenedor">
+    <h2 id="titulo-destacadas">Piezas destacadas</h2>
+    <ul>
+      {
+        piezas.map(({ nombre, detalle, precio }) => (
+          <li>
+            <EspacioFoto texto="Foto" />
+            <h3>{nombre}</h3>
+            <p>{detalle}</p>
+            <p class="precio">{precio}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <Boton enlace="/catalogo" estilo="borde">Ver todas las piezas</Boton>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: 3.5rem;
+    border-top: 1px solid var(--color-seccion);
+  }
+
+  h2 {
+    margin-bottom: 1.75rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 1rem;
+    margin: 0 0 2.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  h3 {
+    margin-top: 0.75rem;
+    font-family: var(--letra-textos);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 0.875rem;
+  }
+
+  .precio {
+    margin-top: 0.25rem;
+    color: var(--color-precio);
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 48rem) {
+    section {
+      padding-block: 5rem;
+    }
+
+    ul {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem 1.5rem;
+    }
+  }
+</style>

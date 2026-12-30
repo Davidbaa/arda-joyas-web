@@ -1,0 +1,37 @@
+---
+// Páginas provisionales: evitan enlaces rotos hasta construir el catálogo.
+import Base from '../layouts/Base.astro';
+import Boton from '../components/Boton.astro';
+import { secciones } from '../data/sitio';
+
+export function getStaticPaths() {
+  return [...secciones, { nombre: 'Catálogo', ruta: '/catalogo' }].map(({ nombre, ruta }) => ({
+    params: { seccion: ruta.slice(1) },
+    props: { nombre },
+  }));
+}
+
+const { nombre } = Astro.props;
+---
+
+<Base titulo={`${nombre} | Arda Joyas`} descripcion={`${nombre}: joyería de oro y plata en Guadalajara.`}>
+  <section class="contenedor">
+    <h1>{nombre}</h1>
+    <p>Estamos preparando esta sección.</p>
+    <Boton enlace="/" estilo="borde">Volver al inicio</Boton>
+  </section>
+</Base>
+
+<style>
+  section {
+    padding-block: clamp(3rem, 10vh, 7rem);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  p {
+    margin-block: 1rem 2rem;
+  }
+</style>

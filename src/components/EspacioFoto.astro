@@ -1,0 +1,27 @@
+---
+// Espacio marcado para una foto. Se reemplaza cuando estén listas las reales.
+interface Props {
+  texto: string;
+  proporcion?: string;
+}
+
+const { texto, proporcion = '1 / 1' } = Astro.props;
+---
+
+<div class="espacio" style={`aspect-ratio: ${proporcion}`}>
+  <span>{texto}</span>
+</div>
+
+<style>
+  .espacio {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    padding: 1rem;
+    border: 1px dashed var(--color-detalle);
+    border-radius: 0.5rem;
+    background: var(--color-seccion);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+</style>

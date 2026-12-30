@@ -1,0 +1,59 @@
+---
+import Boton from '../Boton.astro';
+import { contacto } from '../../data/sitio';
+---
+
+<section aria-labelledby="titulo-contacto">
+  <div class="contenedor">
+    <div>
+      <h2 id="titulo-contacto">Mira las piezas en video o pregúntanos</h2>
+      <p>En TikTok e Instagram las ves de cerca. Por WhatsApp resolvemos tus dudas.</p>
+    </div>
+    <div class="botones">
+      <Boton enlace={contacto.whatsapp}>WhatsApp</Boton>
+      <Boton enlace={contacto.tiktok} estilo="borde">TikTok</Boton>
+      <Boton enlace={contacto.instagram} estilo="borde">Instagram</Boton>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: 3.5rem;
+  }
+
+  .contenedor {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  p {
+    max-width: 44ch;
+    margin-top: 0.75rem;
+  }
+
+  .botones {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    section {
+      padding-block: 5rem;
+    }
+
+    .contenedor {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .botones {
+      grid-auto-flow: column;
+    }
+  }
+</style>

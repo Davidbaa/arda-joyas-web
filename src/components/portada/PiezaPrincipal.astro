@@ -1,0 +1,53 @@
+---
+import Boton from '../Boton.astro';
+import EspacioFoto from '../EspacioFoto.astro';
+---
+
+<section>
+  <div class="contenedor">
+    <div class="texto">
+      <h1>Oro y plata <span>de Guadalajara</span></h1>
+      <p>Cada pieza con su peso exacto y su kilataje garantizado por escrito.</p>
+      <Boton enlace="/catalogo">Ver el catálogo</Boton>
+    </div>
+    <EspacioFoto texto="Foto o video de la pieza principal" proporcion="4 / 3" />
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: 2rem 3.5rem;
+  }
+
+  .contenedor {
+    display: grid;
+    gap: 2rem;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  /* Evita que "de Guadalajara" se separe en dos líneas. */
+  h1 span {
+    white-space: nowrap;
+  }
+
+  p {
+    max-width: 32ch;
+    margin-block: 1rem 1.75rem;
+    font-size: 1.125rem;
+  }
+
+  @media (min-width: 48rem) {
+    section {
+      padding-block: 3rem 5rem;
+    }
+
+    .contenedor {
+      grid-template-columns: 5fr 7fr;
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
+  }
+</style>
